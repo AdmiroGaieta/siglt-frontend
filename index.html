@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2F6FED">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SIGLT">
+<link rel="manifest" href="manifest.json">
+<title>SIGLT</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <section id="tela-login" class="tela-login">
+    <div class="login-split">
+      <div class="login-card">
+        <div class="login-marca">
+          <div class="login-marca-icone">🧭</div>
+          <div class="login-logo">SIGLT</div>
+        </div>
+        <p class="login-subtitulo">Sistema Integrado de Gestão de Transporte, Logística, Stock e Efetivos</p>
+        <h1 class="login-titulo">Entrar</h1>
+        <p class="login-instrucao">Introduz as tuas credenciais para aceder ao sistema.</p>
+        <form id="form-login">
+          <label for="login-utilizador">Utilizador</label>
+          <input type="text" id="login-utilizador" autocomplete="username" required>
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" autocomplete="current-password" required>
+          <div id="login-erro" class="login-erro" hidden></div>
+          <button type="submit" id="btn-login" class="botao botao-primario botao-bloco">Entrar</button>
+        </form>
+        <a href="#" class="login-esqueci">Esqueci a senha</a>
+      </div>
+      <div class="login-visual">
+        <div class="login-icones">
+          <span>🚚</span>
+          <span>📦</span>
+          <span>🏭</span>
+        </div>
+        <div class="login-info-card">
+          <div class="login-info-linha">
+            <div class="login-info-icone">🏭</div>
+            <div>
+              <div class="login-info-titulo">Stock em armazém</div>
+              <div class="login-info-extra">3 centros logísticos</div>
+            </div>
+          </div>
+          <div class="login-info-linha">
+            <div class="login-info-icone">🚛</div>
+            <div>
+              <div class="login-info-titulo">12 viaturas ativas</div>
+              <div class="login-info-extra">7 em viagem agora</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <p class="login-frase">Frota, rotas, entregas e stock, tudo num único painel.</p>
+          <p class="login-frase-extra">Acompanha viagens em tempo real e mantém o teu inventário sob controlo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="app" class="app" hidden>
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button class="btn-menu-mobile" id="btn-hamburger">☰</button>
+        <div style="display:flex;align-items:center;gap:9px;">
+          <div style="width:26px;height:26px;border-radius:8px;background:var(--azul);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;">🧭</div>
+          <div class="topbar-logo">SIGLT</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div class="topbar-alertas">
+          <button id="btn-sino" class="usuario-botao" title="Alertas">🔔 <span id="badge-alertas" class="badge-sino" hidden>0</span></button>
+          <div id="alertas-dropdown" class="alertas-dropdown" hidden></div>
+        </div>
+        <div class="topbar-usuario">
+          <button id="btn-usuario-menu" class="usuario-botao"><span id="topbar-nome">—</span> ▾</button>
+          <div id="usuario-dropdown" class="usuario-dropdown" hidden>
+            <a href="#" data-view="perfil">Meu Perfil</a>
+            <a href="#" id="btn-logout">Sair</a>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div class="corpo">
+      <nav class="sidebar" id="sidebar"></nav>
+      <main class="conteudo" id="conteudo"></main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/views/dashboard.js"></script>
+  <script src="js/views/meu-painel.js"></script>
+  <script src="js/views/rh.js"></script>
+  <script src="js/views/motoristas.js"></script>
+  <script src="js/views/veiculos.js"></script>
+  <script src="js/views/escalas.js"></script>
+  <script src="js/views/logistica.js"></script>
+  <script src="js/views/stock.js"></script>
+  <script src="js/views/relatorios.js"></script>
+  <script src="js/views/auditoria.js"></script>
+  <script src="js/views/usuarios.js"></script>
+  <script src="js/views/perfil.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

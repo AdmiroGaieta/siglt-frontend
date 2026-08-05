@@ -1,0 +1,16 @@
+{
+  "name": "SIGLT — Sistema de Gestão de Transporte",
+  "short_name": "SIGLT",
+  "description": "Sistema Integrado de Gestão de Transporte, Logística, Stock e Efetivos",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0D47A1",
+  "orientation": "any",
+  "lang": "pt-AO",
+  "icons": [
+    { "src": "icons/icon-192.svg", "sizes": "192x192", "type": "image/svg+xml", "purpose": "any maskable" },
+    { "src": "icons/icon-512.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "any maskable" }
+  ],
+  "categories": ["business","productivity"]
+}
