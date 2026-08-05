@@ -20,8 +20,8 @@ Interface web do **Sistema Integrado de Gestão de Transporte, Logística, Stock
 | Funcionario | **Meu Painel** — próprios dados RH |
 
 ## Credenciais por defeito
-- Utilizador: `admin`
-- Password: `Admin@123`
+- Utilizador: `#`
+- Password: `#`
 
 ## Configuração
 Edita `js/config.js` para apontar para o teu backend:
